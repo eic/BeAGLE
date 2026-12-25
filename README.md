@@ -76,6 +76,18 @@ Preconfiguration:
 	- copy nuclear.bin either into the directory where you run DPMJET or 
           create a link to it 
 
+	Both FLUKA 2011 (www.fluka.org) and CERN FLUKA 4 (fluka.cern, tested
+	with 4-5.2) are supported; the Makefile recognizes FLUKA 4 by its
+	lib/libfluka.a. FLUKA 4 opens its data files (nuclear.bin, dnr.dat,
+	...) in the directory where BeAGLE runs: link the files of its
+	data/ directory there.
+
+	Paths and libraries are set on the make command line, for example:
+	  make all FLUKA=/path/to/fluka4-5.2 LHAPDF=/path/to/lhapdf-5.9.1 \
+	      LIB1="-L/path/to/nanocernlib/lib -lnanocernlib_mathlib -lnanocernlib_packlib"
+	FLUINC and LIB2 set the FLUKA include directory and libraries
+	directly, for instance to link a shared library of FLUKA.
+
 	For LHAPDF:
 	~~~~~~~~~~~~~~~~~~~~~
 	- download and install LHAPDF, this code is tested with LHAPDF-5.8.6
@@ -103,6 +115,11 @@ Preconfiguration:
 	  NOTE: This is to avoid a linking clash. SFECFE is copied from Fluka which we
           are already linking.
         - The Makefile should link correctly to all of these libraries.
+
+	Alternatively, the Makefile builds these libraries from the RAPGAP
+	source tree, leaving out pydata and with a weak sfecfe:
+	  make rapgap RAPGAPSRC=/path/to/rapgap
+	This also works with RAPGAP 3.310 (https://gitlab.cern.ch/jung/rapgap).
 
 Compile:
 ===================
